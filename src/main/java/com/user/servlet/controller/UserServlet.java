@@ -1,4 +1,4 @@
-package com.user.servlet;
+package com.user.servlet.controller;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -13,6 +13,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.user.dao.UserDAO;
 import com.user.model.User;
 import com.user.reponseApi.ApiResponse;
+import com.user.service.UserService;
 
 public class UserServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
@@ -24,26 +25,20 @@ public class UserServlet extends HttpServlet {
 		super.init();
 	}
 
-	// POST → Add user
 	protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 
-		PrintWriter pr = resp.getWriter();
-		String name = req.getParameter("name");
-		String email = req.getParameter("email");
+		UserService userService = new UserService();
 
-		User user = new User(dao.getAllUsers().size() + 1, name, email);
-		dao.addUser(user);
-		System.out.println("do post " + " User " + name + " email " + email);
-		pr.write("User Added Successfully" + email + " email");
-		ApiResponse<User> ap = new ApiResponse<>();
-		
-		ap.status =  resp.getStatus(); 
-		ap.message = "message recieved sucessfully";
-		ap.data = user;
-		ap.error = ap.status == 200 ? "No Error" : Integer.toString(ap.status) + " Error";
-		ObjectMapper m = new ObjectMapper();
-		String json = m.writeValueAsString(ap);
-		pr.write(json);
+		User user = userService.loginUser(username, password);
+
+		if (user != null) {
+		    HttpSession session = req.getSession();
+		    session.setAttribute("user", user);
+
+		    resp.sendRedirect("dashboard.jsp");
+		} else {
+		    resp.getWriter().write("Invalid credentials");
+		}
 	}
 
 	//  GET → Get users
@@ -57,8 +52,8 @@ public class UserServlet extends HttpServlet {
 		ApiResponse<List<User>> ap = new ApiResponse<>();
 		ap.status = resp.getStatus();
 		ap.message = (resp.getStatus() == 200) ? " Get user list: success" : "Get user list: Failed";
-		ap.data = dao.getAllUsers();
-		ap.error = ap.status == 200 ? "No Error" : Integer.toString(ap.status) + " Error";
+//		ap.data = dao.getAllUsers();
+//		ap.error = ap.status == 200 ? "No Error" : Integer.toString(ap.status) + " Error";
 
 		
 		PrintWriter out = resp.getWriter();

@@ -1,4 +1,4 @@
-package com.user.servlet;
+package com.user.servlet.controller;
 
 import java.io.IOException;
 
@@ -22,10 +22,16 @@ public class LoginServlet extends HttpServlet {
 
 		if ("admin".equals(username) && "123".equals(password)) {
 
-			HttpSession s = req.getSession();
+			HttpSession s = req.getSession(false);
+			if (s != null) {
+				s.invalidate();
+
+			}
+			s = req.getSession();
 			s.setAttribute("user", username);
+			s.setMaxInactiveInterval(1000);
 			System.out.println(s);
-			resp.sendRedirect("/dashboard");
+			resp.sendRedirect("dashboard");
 		} else {
 			resp.getWriter().write("Invalid username or password");
 		}
