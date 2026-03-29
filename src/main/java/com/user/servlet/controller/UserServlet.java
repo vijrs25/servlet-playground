@@ -29,16 +29,15 @@ public class UserServlet extends HttpServlet {
 
 		UserService userService = new UserService();
 
-		User user = userService.loginUser(username, password);
-
-		if (user != null) {
-		    HttpSession session = req.getSession();
-		    session.setAttribute("user", user);
-
-		    resp.sendRedirect("dashboard.jsp");
-		} else {
-		    resp.getWriter().write("Invalid credentials");
-		}
+		/*
+		 * User user = userService.loginUser(username, password);
+		 * 
+		 * if (user != null) { HttpSession session = req.getSession();
+		 * session.setAttribute("user", user);
+		 * 
+		 * resp.sendRedirect("dashboard.jsp"); } else {
+		 * resp.getWriter().write("Invalid credentials"); }
+		 */
 	}
 
 	//  GET → Get users

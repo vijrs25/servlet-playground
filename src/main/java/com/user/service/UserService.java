@@ -31,8 +31,6 @@ public class UserService {
 			return null; // user not found
 		}
 
-		// ⚠️ Abhi simple compare kar rahe hain
-		// Later BCrypt use karna
 		if (!user.getPasswordHash().equals(password)) {
 			return null; // wrong password
 		}

@@ -16,7 +16,8 @@ public class DashboardServlet extends HttpServlet {
 	@Override
 	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 
-		HttpSession s = req.getSession(false);
+		HttpSession s = req.getSession();
+		s.setAttribute("user", "vijay");
 		System.out.println("session ID: " + s.getId() + " Time: " + s.getLastAccessedTime());
 
 		resp.setContentType("text/html");

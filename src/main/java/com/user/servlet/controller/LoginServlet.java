@@ -2,6 +2,8 @@ package com.user.servlet.controller;
 
 import java.io.IOException;
 
+import com.user.service.LoginService;
+
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -20,9 +22,10 @@ public class LoginServlet extends HttpServlet {
 
 		System.out.println(username + " " + password);
 
-		if ("admin".equals(username) && "123".equals(password)) {
-
-			HttpSession s = req.getSession(false);
+		if(LoginService.matchUsernamePassword(username, password)) {
+			resp.sendRedirect("dashboard");
+		}
+			/*HttpSession s = req.getSession(false);
 			if (s != null) {
 				s.invalidate();
 
@@ -30,9 +33,9 @@ public class LoginServlet extends HttpServlet {
 			s = req.getSession();
 			s.setAttribute("user", username);
 			s.setMaxInactiveInterval(1000);
-			System.out.println(s);
-			resp.sendRedirect("dashboard");
-		} else {
+			System.out.println(s);*/
+			
+		 else {
 			resp.getWriter().write("Invalid username or password");
 		}
 

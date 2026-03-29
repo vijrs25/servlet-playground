@@ -33,22 +33,21 @@ public class UserDAO {
 		}
 	}
 
-	public User findByUsername(String username) {
+	public static User findByUsername(String username) {
+		
 		User user = null;
-
-		String sql = "SELECT * FROM users WHERE username = ?";
+		String sql = "SELECT * FROM users WHERE name = ?";
 
 		try (Connection conn = DbConnector.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
 
 			ps.setString(1, username);
-
 			ResultSet rs = ps.executeQuery();
-
+			
 			if (rs.next()) {
 				user = new User();
 
 				user.setId(rs.getInt("id"));
-				user.setName(rs.getString("username"));
+				user.setName(rs.getString("name"));
 				user.setEmail(rs.getString("email"));
 				user.setPasswordHash(rs.getString("password_hash"));
 				user.setStatus(rs.getString("status"));
@@ -57,9 +56,9 @@ public class UserDAO {
 				user.setUpdatedAt(rs.getTimestamp("updated_at"));
 				user.setIsActive(rs.getBoolean("is_active"));
 			}
-
 		} catch (Exception e) {
-			e.printStackTrace(); // later logging use karna
+			e.printStackTrace();
+
 		}
 
 		return user;
