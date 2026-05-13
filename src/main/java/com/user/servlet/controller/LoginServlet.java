@@ -2,6 +2,7 @@ package com.user.servlet.controller;
 
 import java.io.IOException;
 
+import com.user.model.User;
 import com.user.service.LoginService;
 
 import jakarta.servlet.ServletException;
@@ -17,26 +18,21 @@ public class LoginServlet extends HttpServlet {
 
 	@Override
 	protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+		String Class = "LoginServlet.doPost";
+		System.out.println("Enter: " + Class);
+
 		String username = req.getParameter("username");
 		String password = req.getParameter("password");
 
-		System.out.println(username + " " + password);
+		User foundUser = LoginService.matchUsernamePassword(username, password);
 
-		if(LoginService.matchUsernamePassword(username, password)) {
+		if (foundUser != null) {
+			HttpSession s = req.getSession();
+			s.setAttribute("user", foundUser);
+			System.out.println("Calling Dashboard from class: ");
 			resp.sendRedirect("dashboard");
-		}
-			/*HttpSession s = req.getSession(false);
-			if (s != null) {
-				s.invalidate();
-
-			}
-			s = req.getSession();
-			s.setAttribute("user", username);
-			s.setMaxInactiveInterval(1000);
-			System.out.println(s);*/
-			
-		 else {
-			resp.getWriter().write("Invalid username or password");
+		} else {
+			resp.getWriter().write("Invalid username or password in Class: " + Class);
 		}
 
 	}

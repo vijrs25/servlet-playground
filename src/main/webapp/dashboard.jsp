@@ -1,14 +1,16 @@
 <%@ page language="java" contentType="text/html; charset=ISO-8859-1"
-    pageEncoding="ISO-8859-1"%>
-    
-<%
-    String user = (String) session.getAttribute("user");
+	pageEncoding="ISO-8859-1"%>
 
-    if(user == null) {
-        response.sendRedirect("login.jsp");
-        return;
-    }
-%>    
+<%@ page import="com.user.model.User" %>
+<%
+
+User user = (User)session.getAttribute("user");
+
+if (user == null) {
+	response.sendRedirect("login.jsp");
+	return;
+}
+%>
 <!DOCTYPE html>
 <html>
 <head>
@@ -17,11 +19,27 @@
 </head>
 <body>
 
-<h2>Welcome <%= user %></h2>
-
-<form action="logout" method="post">
-    <button type="submit">Logout</button>
-</form>
+	<h2>
+		Welcome
+		<%=user%></h2>
+	<h3>User Details</h3>
+	<p>
+		Name:
+		<%=user.getName()%></p>
+	<p>
+		Email:
+		<%=user.getEmail()%></p>
+	<p>
+		Age:
+		<%=user.getAge()%></p>
+		<p>
+		Created:
+		<%=user.getCreatedAt()%></p>
+		
+	<form action="">here is one form</form>
+	<form action="logout" method="get">
+		<button type="submit">Logout</button>
+	</form>
 
 
 </body>

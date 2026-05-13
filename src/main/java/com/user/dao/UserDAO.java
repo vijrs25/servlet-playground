@@ -21,7 +21,7 @@ public class UserDAO {
 			ps.setString(2, user.getName());
 			ps.setString(3, user.getEmail());
 			ps.setString(4, user.getPasswordHash());
-			ps.setLong(5, user.getCreatedAt());
+			ps.setString(5, user.getCreatedAt());
 			ps.setLong(6, user.getAge());
 
 			ps.executeUpdate();
@@ -52,9 +52,12 @@ public class UserDAO {
 				user.setPasswordHash(rs.getString("password_hash"));
 				user.setStatus(rs.getString("status"));
 				user.setLastSeen(rs.getTimestamp("last_seen"));
-				user.setUpdatedAt(rs.getTimestamp("created_at"));
+				user.setCreatedAt(rs.getString("created_at"));
 				user.setUpdatedAt(rs.getTimestamp("updated_at"));
 				user.setIsActive(rs.getBoolean("is_active"));
+				user.setAge(rs.getInt("age"));
+				
+				System.out.println("DB hit :"+user.getCreatedAt());
 			}
 		} catch (Exception e) {
 			e.printStackTrace();

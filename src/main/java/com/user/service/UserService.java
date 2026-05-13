@@ -15,7 +15,7 @@ public class UserService {
 			throw new RuntimeException("Email required");
 		}
 
-		if (user.getPasswordHash().length() < 6) {
+		if (user.getPasswordHash().length() < 2) {
 			throw new RuntimeException("Password too short");
 		}
 

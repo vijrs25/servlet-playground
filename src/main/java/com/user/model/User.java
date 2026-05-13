@@ -1,6 +1,7 @@
 package com.user.model;
 
 import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 public class User {
 	private int id;
@@ -10,7 +11,7 @@ public class User {
 	private int age;
 	private String status;
 	private Timestamp lastSeen;
-	private long createdAt;
+	private String createdAt;
 	private Timestamp updatedAt;
 	private boolean isActive;
 	
@@ -56,11 +57,11 @@ public class User {
 	public void setLastSeen(Timestamp timestamp) {
 		this.lastSeen = timestamp;
 	}
-	public long getCreatedAt() {
-		return createdAt;
+	public String getCreatedAt() {
+		return this.createdAt;
 	}
-	public void setCreatedAt(long timestamp) {
-		this.createdAt = timestamp;
+	public void setCreatedAt(String createdAt) {
+		this.createdAt = createdAt;
 	}
 	public Timestamp getUpdatedAt() {
 		return updatedAt;
@@ -75,7 +76,7 @@ public class User {
 		this.isActive = b;
 	}
 	public User(int id, int age,  String name, String email, String passwordHash, String status, Timestamp lastSeen,
-			long createdAt, Timestamp updatedAt, boolean isActive) {
+			String createdAt, Timestamp updatedAt, boolean isActive) {
 		super();
 		this.id = id;
 		this.name = name;

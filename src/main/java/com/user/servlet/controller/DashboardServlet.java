@@ -15,14 +15,12 @@ public class DashboardServlet extends HttpServlet {
 
 	@Override
 	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-
-		HttpSession s = req.getSession();
-		s.setAttribute("user", "vijay");
-		System.out.println("session ID: " + s.getId() + " Time: " + s.getLastAccessedTime());
-
+		String Class = "DashboardServlet.doget()";
+		//Implementation of session for User
+		
 		resp.setContentType("text/html");
 		resp.getWriter().write("dashboard.jsp");
-		resp.sendRedirect("dashboard.jsp");
+		resp.sendRedirect(req.getContextPath()+"/dashboard.jsp");
 
 	}
 
